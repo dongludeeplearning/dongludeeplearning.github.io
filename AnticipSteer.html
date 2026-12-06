@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="AnticipSteer: Closed-Loop Anticipatory Steering of Motion Diffusion in Real Crowds.">
+  <meta name="keywords" content="AnticipSteer: Closed-Loop Anticipatory Steering of Motion Diffusion in Real Crowds">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnticipSteer: Closed-Loop Anticipatory Steering of Motion Diffusion in Real Crowds</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <!-- Reuse the same website stack as SignAvatar (Bulma + Academicons) -->
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+
+<!-- =========================
+     Hero (Title + Authors)
+     ========================= -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">AnticipSteer: Closed-Loop Anticipatory Steering of Motion Diffusion in Real Crowds</h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Lu Dong<sup>1</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Deep Patel<sup>2</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Iain Melvin<sup>2</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Ruiqi Xian<sup>3</sup></span>
+            <br>
+            <span class="author-block">Xiao Wang<sup>1</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Martin Renqiang Min<sup>2</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Ifeoma Nwogu<sup>1</sup></span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>University at Buffalo, SUNY</span>
+            <span class="author-block" style="margin-left:1.5rem;"><sup>2</sup>NEC Laboratories America</span>
+            <span class="author-block" style="margin-left:1.5rem;"><sup>3</sup>University of Maryland, College Park</span>
+          </div>
+
+          <div class="column has-text-centered" style="margin-top: 1.25rem;">
+            <div class="publication-links">
+
+              <!-- Paper -->
+              <span class="link-block">
+                <a href=" " target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <!-- arXiv -->
+              <span class="link-block">
+                <a href="" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+
+              <!-- Code -->
+              <span class="link-block">
+                <a href=" " target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     Teaser
+     ========================= -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body" style="padding-top:0;">
+      <img src="./files/pubs/AnticipSteer_teaser.png" alt="Human motion generation in real crowded scenes" style="width:100%; height:auto; display:block;">
+      <h2 class="subtitle has-text-centered" style="font-size:16px; margin-top:1rem;">
+        <b>Human motion generation in real crowded scenes.</b> (a) Human-scene interaction generates goal-directed whole-body motion, but in a static scene.
+        (b) Multi-person forecasting predicts where the people of a real kitchen will be in the next seconds, but generates no motion.
+        (c) AnticipSteer combines both: it generates one person (green) who walks to a goal among people replayed exactly as recorded,
+        anticipating and avoiding them.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     Abstract
+     ========================= -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p style="text-align:justify;">
+            Generating goal-directed whole-body human motion among moving people is key to populating virtual environments
+            and to synthesizing training data for humanoid robots, yet remains challenging: pretrained motion generators are unaware of other people,
+            avoiding them requires anticipating where they will be, and forecasts of human motion are inevitably imperfect.
+            Prior methods either generate whole-body motion in static scenes without people, or steer a point or a disc through a crowd
+            and leave the arms and legs unchecked.
+            We propose <b>AnticipSteer</b>, a closed-loop framework that steers a frozen motion diffusion model through real crowds without retraining it.
+            First, a learned forecaster predicts several futures of every surrounding person, and a time-aligned whole-body collision risk
+            over these futures guides each denoising step.
+            Second, a receding-horizon planner re-observes, re-predicts and re-plans every second, so that only the most reliable part of each forecast is used.
+            We also introduce a leave-one-out replay protocol on Humans in Kitchens, which removes one real walker and regenerates them among the recorded people,
+            with every metric calibrated against the real walker.
+            On 277 real tasks, AnticipSteer reduces body-contact frames from 10.85% for the unguided generator to 0.81%,
+            below the 1.94% of the real walkers, and outperforms reactive crowd-navigation baselines while still reaching the goal.
+            Our analysis further shows that closing the loop raises the forecast error the system can tolerate from about 0.4&nbsp;m to 1.10&nbsp;m at 3&nbsp;s,
+            turning imperfect forecasts from harmful into helpful.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     Method overview
+     ========================= -->
+<section class="section" style="padding-top:0;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method Overview</h2>
+    <img src="./files/pubs/AnticipSteer_overview.png" alt="Overview of AnticipSteer" style="width:100%; height:auto; display:block;">
+    <h2 class="subtitle has-text-centered" style="font-size:16px; margin-top:1rem;">
+      <b>Overview of AnticipSteer.</b> (a&ndash;c) A learned forecaster, the only trained component, predicts <i>M</i> futures of every other person.
+      (d) A time-aligned risk compares the generated body at frame <i>t</i> only with frame <i>t</i> of each future.
+      (e) Its gradient steers every denoising step of a frozen motion generator. (f) The safest of <i>K</i> route proposals is kept.
+      (g) Its first second is executed before the loop restarts.
+    </h2>
+  </div>
+</section>
+
+<!-- =========================
+     Results
+     ========================= -->
+<section class="section" style="padding-top:0;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+
+    <img src="./files/anticipsteer_sit_avoid.gif" alt="Walk, turn and sit next to a moving pedestrian" style="width:100%; height:auto; display:block; border-radius:12px;">
+    <h2 class="subtitle has-text-centered" style="font-size:16px; margin-top:1rem;">
+      <b>Human-scene interaction with a moving person.</b> A TRUMANS walk-turn-and-sit scene with an inserted pedestrian (gray).
+      Scene-only guidance avoids the furniture but ignores the pedestrian (18.3% contact frames);
+      AnticipSteer anticipates the pedestrian and stays clear of them (0.0%).
+    </h2>
+
+    <img src="./files/pubs/AnticipSteer_qualitative.png" alt="Qualitative results" style="width:80%; height:auto; display:block; margin:2.5rem auto 0;">
+    <h2 class="subtitle has-text-centered" style="font-size:16px; margin-top:1rem;">
+      <b>Qualitative results.</b> Top: a crowded HIK task; the reference is Kimodo with start and goal only.
+      Bottom: a TRUMANS walk-to-sit with an inserted pedestrian (gray); the reference is scene-only guidance,
+      and ours uses the recorded future of the pedestrian. Tags: contact over the whole task.
+    </h2>
+
+    <img src="./files/pubs/AnticipSteer_closed_loop.png" alt="Closed-loop feedback and forecast error" style="width:60%; height:auto; display:block; margin:2.5rem auto 0;">
+    <h2 class="subtitle has-text-centered" style="font-size:16px; margin-top:1rem;">
+      <b>Closed-loop feedback changes how accurate the forecast must be.</b> Contact on the 64 crowded tasks when the forecaster is replaced
+      by the recorded future with a controlled error &sigma;. Dotted: threshold beyond which forecasting is worse than no prediction (dashed).
+      Markers: equivalent error of the two deployable forecasters.
+    </h2>
+  </div>
+</section>
+
+</body>
+</html>
