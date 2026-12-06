@@ -2,10 +2,10 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="EgoMax3D: Scaling Egocentric 3D Whole-Body Reconstruction for Robot Learning.">
-  <meta name="keywords" content="EgoMax3D: Scaling Egocentric 3D Whole-Body Reconstruction for Robot Learning">
+  <meta name="description" content="EgoMax3D: Evidence-Guided Correction of High-Uncertainty Joints for Egocentric Full-Body 3D Reconstruction.">
+  <meta name="keywords" content="EgoMax3D: Evidence-Guided Correction of High-Uncertainty Joints for Egocentric Full-Body 3D Reconstruction">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EgoMax3D: Scaling Egocentric 3D Whole-Body Reconstruction for Robot Learning</title>
+  <title>EgoMax3D: Evidence-Guided Correction of High-Uncertainty Joints for Egocentric Full-Body 3D Reconstruction</title>
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 
@@ -35,14 +35,23 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">EgoMax3D: Scaling Egocentric 3D Whole-Body Reconstruction for Robot Learning</h1>
+          <h1 class="title is-1 publication-title">EgoMax3D: Evidence-Guided Correction of High-Uncertainty Joints for Egocentric Full-Body 3D Reconstruction</h1>
 
           <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://dongludeeplearning.github.io/" target="_blank">Lu Dong</a> et al.</span>
+            <span class="author-block">Lu Dong<sup>1,2</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Junwen Wang<sup>2</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Ling Bao<sup>2</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Qingya Zhao<sup>2</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Xiao Wang<sup>1</sup></span>
+            <br>
+            <span class="author-block">Kun Wang<sup>2</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Yicheng Li<sup>2</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Chao Li<sup>2</sup></span>
+            <span class="author-block" style="margin-left:1.25rem;">Ifeoma Nwogu<sup>1</sup></span>
           </div>
           <div class="is-size-5 publication-authors">
-            <span class="author-block">University at Buffalo</span>
+            <span class="author-block"><sup>1</sup>University at Buffalo, SUNY</span>
+            <span class="author-block" style="margin-left:1.5rem;"><sup>2</sup>MaxInsights</span>
           </div>
 
           <div class="column has-text-centered" style="margin-top: 1.25rem;">
@@ -66,12 +75,12 @@
                 </a>
               </span>
 
-              <!-- Poster -->
+              <!-- Dataset -->
               <span class="link-block">
                 <a href=" " target="_blank"
                    class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Poster</span>
+                  <span class="icon"><i class="fas fa-database"></i></span>
+                  <span>Dataset</span>
                 </a>
               </span>
 
@@ -94,40 +103,87 @@
 </section>
 
 <!-- =========================
-     Teaser
+     Video
      ========================= -->
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <div class="columns is-centered is-variable is-6">
-        <div class="column">
-          <video controls autoplay loop muted playsinline style="width:100%; height:auto; border-radius:12px; display:block; margin:0 auto;">
-            <source src="./files/EgoMax3D_video.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        </div>
+      <video controls autoplay loop muted playsinline style="width:100%; height:auto; border-radius:12px; display:block; margin:0 auto;">
+        <source src="./files/Egomax3d_website.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
   </div>
 </section>
 
-
+<!-- =========================
+     Abstract
+     ========================= -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p style="text-align:justify;">
+            Egocentric full-body 3D reconstruction from head-mounted multi-view fisheye cameras is key to scalable robot learning from human demonstrations,
+            yet remains challenging due to severe self-occlusion, strong foreshortening, and existing datasets dominated by standing and walking,
+            which leave rare postures under-represented.
+            Prior methods either regress the pose and never revisit its errors, or release uncertain joints to a motion prior that makes them plausible but not necessarily correct.
+            We propose <b>EgoMax3D</b>, a coarse-to-fine framework that repairs a regressed pose with independent evidence,
+            concentrating the correction on the joints the regressor is uncertain about.
+            The first stage regresses the full-body pose, a posture class, and per-joint uncertainty from native fisheye images,
+            with posture-aware resampling so that rare postures are learned.
+            The second stage inverts this estimate to a shallow noise level with a flow-matching prior and re-samples it under the guidance of 2D joint detections
+            and a SLAM gravity-aligned floor, while a keep term protects what was already accurate, followed by a short temporal optimization.
+            We also contribute <b>MaxFullBody</b>, a real-world egocentric dataset of 2.89&nbsp;M frames from two types of head-mounted rigs,
+            covering diverse daily postures such as sitting, with ten-class posture labels, motion-capture SMPL-X body ground truth, and zero-floor SLAM.
+            On MaxFullBody, EgoMax3D consistently outperforms existing methods across multiple metrics,
+            and experiments on EMHI further validate the effectiveness of this design.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- =========================
-     BibTeX
+     Method overview
      ========================= -->
-<!-- <section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>@article{dong2024ig3d,
-  title={Ig3D: Integrating 3D Face Representations in Facial Expression Inference},
-  author={Dong, Lu and Wang, Xiao and Setlur, Srirangaraj and Govindaraju, Venu and Nwogu, Ifeoma},
-  journal={arXiv preprint arXiv:2408.16907},
-  year={2024}
-}
-</code></pre>
+<section class="section" style="padding-top:0;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method Overview</h2>
+    <img src="./files/pubs/EgoMax3D_overview.png" alt="Overview of EgoMax3D" style="width:100%; height:auto; display:block;">
+    <h2 class="subtitle has-text-centered" style="font-size:16px; margin-top:1rem;">
+      <b>Overview of EgoMax3D.</b> The multi-view fisheye frames are encoded into image features by &#9312;, from which &#9313; regresses the body pose
+      with a per-joint uncertainty <i>U</i> and a P-Label. The same frames and the device SLAM give the external evidence &#9314;.
+      Starting from the Stage&nbsp;I pose, &#9315; re-samples it with a flow-matching prior guided by this evidence, and &#9316; smooths the repaired motion over time.
+    </h2>
   </div>
-</section> -->
+</section>
 
+<!-- =========================
+     Results
+     ========================= -->
+<section class="section" style="padding-top:0;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
 
+    <img src="./files/pubs/EgoMax3D_teaser.jpg" alt="EgoMax3D results on unseen sequences" style="width:100%; height:auto; display:block;">
+    <h2 class="subtitle has-text-centered" style="font-size:16px; margin-top:1rem;">
+      <b>EgoMax3D results on unseen sequences.</b> Left: a bright Rig-4 sequence (sitting, bending, standing). Right: a low-light Rig-2 sequence
+      (forward bending with arm motion). Stage&nbsp;I errors concentrate in the lower body and in folded postures; Stage&nbsp;II corrects them with
+      independent evidence and lowers the mean per-joint position error (MPJPE; red = Stage&nbsp;I, green = Stage&nbsp;II).
+      Insets: 2D projections of both stages onto the FL view.
+    </h2>
+
+    <img src="./files/pubs/EgoMax3D_qual_compare.jpg" alt="Qualitative comparison" style="width:100%; height:auto; display:block; margin-top:2.5rem;">
+    <h2 class="subtitle has-text-centered" style="font-size:16px; margin-top:1rem;">
+      <b>Qualitative comparison</b> on MaxFullBody test frames (sitting on Rig-4, squatting and bending on Rig-2). Left: egocentric FL input.
+      Skeletons are drawn in the gravity-aligned zero-floor SLAM frame (grid 25&nbsp;cm) with the ground truth in grey.
+    </h2>
+  </div>
+</section>
 
 </body>
 </html>
